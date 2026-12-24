@@ -1,0 +1,74 @@
+[
+ {
+  "licence": "CC-BY-4.0",
+  "licence_url": "",
+  "attribution": "the authors of this repository",
+  "version": "1",
+  "url": "",
+  "sha256": "",
+  "bytes": 0,
+  "kind": "",
+  "id": "small-en",
+  "pairs_sha256": "b1d80fc053a032fb1a38e5d918ab1c1eaafe69c0e58e85ff5434c823e2dbc34a"
+ },
+ {
+  "licence": "CC-BY-4.0",
+  "licence_url": "",
+  "attribution": "the authors of this repository",
+  "version": "1",
+  "url": "",
+  "sha256": "",
+  "bytes": 0,
+  "kind": "",
+  "id": "count-en",
+  "pairs_sha256": "4f42c91d17cab56d5121151979e13c7aa8b130de24a8475720542bf99674dbc8"
+ },
+ {
+  "licence": "CC-BY-4.0",
+  "licence_url": "",
+  "attribution": "the authors of this repository",
+  "version": "1",
+  "url": "",
+  "sha256": "",
+  "bytes": 0,
+  "kind": "",
+  "id": "small-nl",
+  "pairs_sha256": "60dd69076c797b31b45675cec4225d4335fb086329685418b1b60c8f47c76bdb"
+ },
+ {
+  "licence": "CC-BY-4.0",
+  "licence_url": "",
+  "attribution": "the authors of this repository",
+  "version": "1",
+  "url": "",
+  "sha256": "",
+  "bytes": 0,
+  "kind": "",
+  "id": "count-nl",
+  "pairs_sha256": "044f48c2b8e5abcdc81251264fa6d89bd1591ef1a79b64ecec3e0630bc050748"
+ },
+ {
+  "licence": "CC-BY-4.0",
+  "licence_url": "",
+  "attribution": "the authors of this repository",
+  "version": "1",
+  "url": "",
+  "sha256": "",
+  "bytes": 0,
+  "kind": "",
+  "id": "small-ru",
+  "pairs_sha256": "c673ac22571917f56643af607bb8c1efafe3e727fd01cd2923d3cfb287ddba36"
+ },
+ {
+  "licence": "CC-BY-4.0",
+  "licence_url": "",
+  "attribution": "the authors of this repository",
+  "version": "1",
+  "url": "",
+  "sha256": "",
+  "bytes": 0,
+  "kind": "",
+  "id": "count-ru",
+  "pairs_sha256": "0d68e1f4e02d19e34bb80710f0c9fcad8535a7977a78c57cf0f89226e16c59df"
+ }
+]

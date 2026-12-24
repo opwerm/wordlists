@@ -1,0 +1,35 @@
+[
+ {
+  "tag": "en",
+  "name": "English",
+  "sources": [
+   "small-en"
+  ],
+  "scripts": [
+   "Latin"
+  ],
+  "frequency": "count-en"
+ },
+ {
+  "tag": "nl",
+  "name": "Dutch",
+  "sources": [
+   "small-nl"
+  ],
+  "scripts": [
+   "Latin"
+  ],
+  "frequency": "count-nl"
+ },
+ {
+  "tag": "ru",
+  "name": "Russian",
+  "sources": [
+   "small-ru"
+  ],
+  "scripts": [
+   "Cyrillic"
+  ],
+  "frequency": "count-ru"
+ }
+]
