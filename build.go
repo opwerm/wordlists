@@ -226,7 +226,10 @@ func buildList(l Language) ([]byte, ListFile, error) {
 		slices.Sort(bs)
 		bs = slices.Compact(bs)
 		if len(bs) > maxBases {
-			return
+			if !slices.Contains(bs, form) {
+				return
+			}
+			bs = []string{form} // "avoir" is itself, whatever tables name it
 		}
 		for _, b := range bs {
 			bases[b] = struct{}{}
@@ -250,13 +253,15 @@ func buildList(l Language) ([]byte, ListFile, error) {
 		i = j
 	}
 	clear(memo)
-	// every base is known as a word of its own
+	all = nil
+	// every base is known as a word of its own, also one that was dropped above
+	slices.Sort(keys)
+	done := keys
 	for b := range bases {
-		if len(find(b)) == 0 {
+		if i, _ := slices.BinarySearch(done, b+"\x00"); i == len(done) || !strings.HasPrefix(done[i], b+"\x00") {
 			keys = append(keys, b+"\x00"+b)
 		}
 	}
-	all = nil
 	slices.Sort(keys)
 	a := newAutomaton()
 	last := ""
@@ -292,7 +297,7 @@ func buildList(l Language) ([]byte, ListFile, error) {
 	}
 	// read it back: the file must say what went in
 	n := 0
-	err = walk(b, func(k []byte) error { n++; return nil })
+	err = walk(b, func([]byte) error { n++; return nil })
 	if err == nil && n != len(keys) {
 		err = fmt.Errorf("%d keys went in and %d came out", len(keys), n)
 	}

@@ -42,8 +42,8 @@ The same pairs give the same bytes. `build` needs about 4 GB of memory and three
 
 **The sources from kaikki.org have no lasting address.** Their owner replaces the files when Wiktionary is read again, and then `fetch`
 stops with another SHA-256. So `pairs/` belongs to each release as a second download: with it, `build` gives the same release years later.
-To move to new sources: empty their `sha256` and `pairs_sha256` in `sources.json`, run `fetch` and `extract` with `-pin`, then `build` with
-`-accept`, and compare the counts in the manifest with the last release.
+To move to new sources: empty their `sha256` and `pairs_sha256` in `sources.json`, run `fetch` and `extract` with `-pin` in front (`./wordlists -pin fetch`), then
+`./wordlists -accept build`, and compare the counts in the manifest with the last release.
 
 ## What is taken, and what is dropped
 
@@ -52,7 +52,8 @@ To move to new sources: empty their `sha256` and `pairs_sha256` in `sources.json
 - Not forms, so left out: headings of tables, transcriptions into another alphabet, abbreviations, misspellings, archaic and obsolete
   forms, the neighbours in a table of pronouns (`me` in the table of `I`). A spelling such as `colour` for `color` stays if both have five letters
   or more and nothing but a country is said about it.
-- A word with more than six bases has none: it is a pronoun, or a table that was read wrongly.
+- A word with more than six bases keeps only itself, if it is one of them, and otherwise has none: it is a pronoun, or a table that was read
+  wrongly. A base is always known as a word of its own.
 - A base that is itself only a form gives way to its own base: `gekochte`, `gekocht`, `kopen`.
 - Dutch diminutives are forms (`huisje` of `huis`). In other languages they are words of their own.
 

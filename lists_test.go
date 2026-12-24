@@ -3,6 +3,7 @@ package main
 import (
 	"bufio"
 	"bytes"
+	"compress/gzip"
 	"os"
 	"slices"
 	"strings"
@@ -137,5 +138,39 @@ func TestSmallRelease(t *testing.T) {
 	}
 	if verify(out[0]) == nil {
 		t.Error("a changed list passed")
+	}
+}
+
+// A word with too many bases loses them, but a base always stays a word of its own: "avoir" and "ai" must go on meeting.
+func TestEveryBaseIsKnown(t *testing.T) {
+	t.Chdir(t.TempDir())
+	if err := os.Mkdir("pairs", 0o700); err != nil {
+		t.Fatal(err)
+	}
+	var z bytes.Buffer
+	w := gzip.NewWriter(&z)
+	for _, base := range strings.Fields("a b c d e f g") {
+		_, _ = w.Write([]byte("much\t" + base + "x\nself\t" + base + "x\n"))
+	}
+	_, _ = w.Write([]byte("self\tself\nselves\tself\nmuches\tmuch\n"))
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile("pairs/many.tsv.gz", z.Bytes(), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	b, _, err := buildList(Language{Tag: "en", Sources: []string{"many"}, Scripts: []string{"Latin"}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	_ = walk(b, func(k []byte) error {
+		if f, v, _ := bytes.Cut(k, []byte{0}); len(f) > 2 {
+			got = append(got, string(f)+" "+string(v))
+		}
+		return nil
+	})
+	if want := []string{"self \x00\x00", "selves \x00\x03f"}; !slices.Equal(got, want) {
+		t.Errorf("%q", got)
 	}
 }
